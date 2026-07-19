@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Core Colors */
+  --primary: white;
+  --secondary: black;
+
+  /* slate reverse variants */
+  --slate0: 2 6 23;
+  --slate1: 15 23 42;
+  --slate2: 30 41 59;
+  --slate3: 51 65 85;
+  --slate4: 71 85 105;
+  --slate5: 100 116 139;
+  --slate6: 148 163 184; 
+  --slate7: 203 213 225;
+  --slate8: 226 232 240;
+  --slate9: 241 245 249;
+  --slate95: 248 250 252;
+  --slateb: 203 213 225;
+  --primarybg: #f6f6f6;
+
+  /* Component-level tokens (NextFlow merge) */
+  --buttonbg: #e8e8e840;
+  --buttonhoverbg: #e0e0e0;
+  --nodebg: #fafafa;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Core Colors */
+  --primary: black;
+  --secondary: white;
+
+  /* slate variants */
+  --slate0: 248 250 252;
+  --slate1: 241 245 249;
+  --slate2: 226 232 240;
+  --slate3: 203 213 225;
+  --slate4: 148 163 184;
+  --slate5: 100 116 139;
+  --slate6: 71 85 105;
+  --slate7: 51 65 85;
+  --slate8: 30 41 59;
+  --slate9: 15 23 42;
+  --slate95: 2 6 23;
+  --slateb: 15 23 42;
+  --primarybg: #18181c;
+
+  /* Component-level tokens (NextFlow merge) */
+  --buttonbg: #625c5c40;
+  --buttonhoverbg: #1a1c23;
+  --nodebg: #1f1f1f;
+}
+
+@theme inline {
+  /* Core */
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+
+  --color-slate0: rgb(var(--slate0));
+  --color-slate1: rgb(var(--slate1));
+  --color-slate2: rgb(var(--slate2));
+  --color-slate3: rgb(var(--slate3));
+  --color-slate4: rgb(var(--slate4));
+  --color-slate5: rgb(var(--slate5));
+  --color-slate7: rgb(var(--slate7));
+  --color-slate8: rgb(var(--slate8));
+  --color-slate9: rgb(var(--slate9));
+  --color-slate95: rgb(var(--slate95));
+  --color-slateb: rgb(var(--slateb));
+
+  
+  --color-primarybg: var(--primarybg);
+  --color-buttonbg: var(--buttonbg);
+  --color-buttonhoverbg: var(--buttonhoverbg);
+  --color-nodebg: var(--nodebg);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* Reset and style markdown content */
+.reset-tw p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+.reset-tw h1, .reset-tw h2, .reset-tw h3 {
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: inherit;
+}
+.reset-tw h1 {
+  font-size: 1.25rem;
+}
+.reset-tw h2 {
+  font-size: 1.125rem;
+}
+.reset-tw h3 {
+  font-size: 1rem;
+}
+.reset-tw ul, .reset-tw ol {
+  padding-left: 1.5rem;
+  list-style-type: disc;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.reset-tw li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.reset-tw strong {
+  font-weight: 600;
+}
+
+/* ───────── ReactFlow / NodeEditor Styles ───────── */
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.react-flow__edge-path {
+  stroke: #b5bdd2;
+  stroke-opacity: 0.72;
+  stroke-width: 1.2;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+}
+
+.react-flow__pane {
+  cursor: grab;
+}
+
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+.cursor-crosshair {
+  cursor: crosshair;
+}
+
+.react-flow__background {
+  opacity: 0.92;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.krea-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2e3342 transparent;
+}
+
+.krea-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.krea-scroll::-webkit-scrollbar-thumb {
+  background: #2e3342;
+  border-radius: 8px;
+}
+
+.krea-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes node-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(78, 126, 255, 0.4), 0 16px 36px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(78, 126, 255, 0), 0 16px 36px rgba(0, 0, 0, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(78, 126, 255, 0), 0 16px 36px rgba(0, 0, 0, 0.5);
+  }
+}

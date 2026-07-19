@@ -1,0 +1,52 @@
+# Dependencies
+node_modules
+trigger/node_modules
+
+# Build outputs
+.next
+out
+build
+
+# Version control
+.git
+.gitignore
+
+# Environment files (secrets — NEVER bake into image)
+.env
+.env.*
+
+# Clerk local config (may contain secrets)
+.clerk
+
+# IDE / OS
+.vscode
+.idea
+.DS_Store
+*.pem
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vercel
+.vercel
+
+# TypeScript incremental cache
+*.tsbuildinfo
+
+# Docker
+Dockerfile
+docker-compose.yml
+docker-compose.yaml
+
+# Trigger.dev (separate service, not part of Next.js image)
+trigger
+
+# Documentation
+README.md
+
+# Agents / AI config
+.agents
+.gemini
